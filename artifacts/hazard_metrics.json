@@ -1,0 +1,113 @@
+{
+  "n_regions": 14,
+  "climate_rows": 56252,
+  "risk_rows": 401800,
+  "archive_alerts": 0,
+  "forecast_alerts": 0,
+  "host_prior": {
+    "overall_diseased_share": 0.7217,
+    "per_crop": {
+      "Apple": 0.4789,
+      "Blueberry": 0.0,
+      "Cherry_(including_sour)": 0.5554,
+      "Corn_(maize)": 0.6982,
+      "Grape": 0.896,
+      "Orange": 1.0,
+      "Peach": 0.8645,
+      "Pepper,_bell": 0.4027,
+      "Potato": 0.9292,
+      "Raspberry": 0.0,
+      "Soybean": 0.0,
+      "Squash": 1.0,
+      "Strawberry": 0.7085,
+      "Tomato": 0.9103
+    }
+  },
+  "seasonality": [
+    {
+      "region": "Nashik",
+      "crop": "Peach",
+      "disease": "Peach_Bacterial_spot",
+      "peak_month": 8,
+      "peak_risk": 56.12
+    },
+    {
+      "region": "Nashik",
+      "crop": "Grape",
+      "disease": "Grape_Black_rot",
+      "peak_month": 8,
+      "peak_risk": 32.78
+    },
+    {
+      "region": "Nashik",
+      "crop": "Grape",
+      "disease": "Grape_Esca",
+      "peak_month": 9,
+      "peak_risk": 26.97
+    },
+    {
+      "region": "Nashik",
+      "crop": "Grape",
+      "disease": "Grape_Leaf_blight",
+      "peak_month": 7,
+      "peak_risk": 24.65
+    },
+    {
+      "region": "Nashik",
+      "crop": "Tomato",
+      "disease": "Tomato_Leaf_Mold",
+      "peak_month": 8,
+      "peak_risk": 20.2
+    },
+    {
+      "region": "Nashik",
+      "crop": "Tomato",
+      "disease": "Tomato_Septoria_leaf_spot",
+      "peak_month": 8,
+      "peak_risk": 19.84
+    },
+    {
+      "region": "Nashik",
+      "crop": "Tomato",
+      "disease": "Tomato_Target_Spot",
+      "peak_month": 7,
+      "peak_risk": 19.06
+    },
+    {
+      "region": "Nashik",
+      "crop": "Tomato",
+      "disease": "Tomato_Bacterial_spot",
+      "peak_month": 7,
+      "peak_risk": 17.96
+    },
+    {
+      "region": "Gainesville_FL",
+      "crop": "Tomato",
+      "disease": "Tomato_Bacterial_spot",
+      "peak_month": 9,
+      "peak_risk": 16.59
+    },
+    {
+      "region": "Gainesville_FL",
+      "crop": "Tomato",
+      "disease": "Tomato_Target_Spot",
+      "peak_month": 9,
+      "peak_risk": 16.0
+    },
+    {
+      "region": "Ludhiana",
+      "crop": "Maize",
+      "disease": "Maize_Cercospora_leaf_spot",
+      "peak_month": 8,
+      "peak_risk": 14.73
+    },
+    {
+      "region": "Hyderabad_IN",
+      "crop": "Tomato",
+      "disease": "Tomato_Bacterial_spot",
+      "peak_month": 9,
+      "peak_risk": 14.46
+    }
+  ],
+  "elapsed_s": 296.7
+}

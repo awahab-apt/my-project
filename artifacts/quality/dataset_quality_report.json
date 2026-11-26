@@ -1,0 +1,76 @@
+{
+  "overall": "PASS",
+  "n_checks": 5,
+  "n_failed": 0,
+  "n_warned": 2,
+  "checks": [
+    {
+      "name": "class_distribution",
+      "status": "PASS",
+      "detail": "38 classes present; min=122 max=4406 imbalance ratio=36.1x (warn above 40.0x, fail below 20 samples/class)",
+      "value": {
+        "n_classes": 38,
+        "min": 122,
+        "max": 4406,
+        "imbalance_ratio": 36.114754098360656
+      },
+      "threshold": {
+        "min_per_class": 20,
+        "max_ratio": 40.0
+      }
+    },
+    {
+      "name": "class_distribution",
+      "status": "PASS",
+      "detail": "38 classes present; min=30 max=1101 imbalance ratio=36.7x (warn above 40.0x, fail below 10 samples/class)",
+      "value": {
+        "n_classes": 38,
+        "min": 30,
+        "max": 1101,
+        "imbalance_ratio": 36.7
+      },
+      "threshold": {
+        "min_per_class": 10,
+        "max_ratio": 40.0
+      }
+    },
+    {
+      "name": "image_integrity",
+      "status": "PASS",
+      "detail": "min width=256, min height=256 (min 32)",
+      "value": {
+        "min_width": 256,
+        "min_height": 256
+      },
+      "threshold": {
+        "min_size": 32
+      }
+    },
+    {
+      "name": "train_internal_duplicates",
+      "status": "WARN",
+      "detail": "4655/43503 training rows have a near-duplicate (10.70%) at Hamming <= 6",
+      "value": {
+        "n": 4655,
+        "rate": 0.10700411465875917
+      },
+      "threshold": {
+        "hamming": 6,
+        "max_rate": 0.1
+      }
+    },
+    {
+      "name": "train_test_leakage",
+      "status": "WARN",
+      "detail": "1332/10878 test rows match a training row within 6 bits (12.24%)",
+      "value": {
+        "n_leaked": 1332,
+        "rate": 0.12244897959183673
+      },
+      "threshold": {
+        "hamming": 6,
+        "max_rate": 0.05
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agri-disease-radar"
+version = "1.0.0"
+description = "MLOps platform for crop-disease triage and climate-driven scouting prioritisation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "lightgbm>=4.3",
+  "shap>=0.44",
+  "requests>=2.31",
+  "pyarrow>=15.0",
+  "PyYAML>=6.0",
+  "matplotlib>=3.8",
+  "seaborn>=0.13",
+  "plotly>=5.20",
+  "kaleido>=0.2.1",
+  "reportlab>=4.1",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2.6",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.35"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+adr-download = "adr.train.download_data:main"
+adr-features = "adr.train.extract_features:main"
+adr-train-vision = "adr.train.train_vision:main"
+adr-train-hazard = "adr.train.train_risk:main"
+adr-dashboard = "adr.dashboard.build_dashboard:main"
+adr-report = "adr.reports.build_report:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501", "B008"]

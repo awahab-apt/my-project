@@ -1,0 +1,206 @@
+{
+  "model_id": "adr-hazard-v1.0.0",
+  "stage": "hazard",
+  "task": "Climate-driven crop disease-pressure index (0-100) and scouting-priority alerts",
+  "created_at": "2026-11-26T23:05:58Z",
+  "git_sha": "unknown",
+  "seed": 20260219,
+  "data_fingerprint": {
+    "climate_features": "/content/agri-disease-radar/data/processed/climate_features.parquet",
+    "weather_source": "Open-Meteo ERA5 archive + forecast APIs"
+  },
+  "metrics": {
+    "n_regions": 14,
+    "n_archive_risk_rows": 401800,
+    "n_archive_alerts": 0,
+    "n_forecast_alerts": 0,
+    "risk_threshold": 65.0,
+    "host_prior": {
+      "overall_diseased_share": 0.7217,
+      "per_crop": {
+        "Apple": 0.4789,
+        "Blueberry": 0.0,
+        "Cherry_(including_sour)": 0.5554,
+        "Corn_(maize)": 0.6982,
+        "Grape": 0.896,
+        "Orange": 1.0,
+        "Peach": 0.8645,
+        "Pepper,_bell": 0.4027,
+        "Potato": 0.9292,
+        "Raspberry": 0.0,
+        "Soybean": 0.0,
+        "Squash": 1.0,
+        "Strawberry": 0.7085,
+        "Tomato": 0.9103
+      }
+    },
+    "seasonality_peak_months": [
+      {
+        "region": "Nashik",
+        "crop": "Peach",
+        "disease": "Peach_Bacterial_spot",
+        "peak_month": 8,
+        "peak_risk": 56.12
+      },
+      {
+        "region": "Nashik",
+        "crop": "Grape",
+        "disease": "Grape_Black_rot",
+        "peak_month": 8,
+        "peak_risk": 32.78
+      },
+      {
+        "region": "Nashik",
+        "crop": "Grape",
+        "disease": "Grape_Esca",
+        "peak_month": 9,
+        "peak_risk": 26.97
+      },
+      {
+        "region": "Nashik",
+        "crop": "Grape",
+        "disease": "Grape_Leaf_blight",
+        "peak_month": 7,
+        "peak_risk": 24.65
+      },
+      {
+        "region": "Nashik",
+        "crop": "Tomato",
+        "disease": "Tomato_Leaf_Mold",
+        "peak_month": 8,
+        "peak_risk": 20.2
+      },
+      {
+        "region": "Nashik",
+        "crop": "Tomato",
+        "disease": "Tomato_Septoria_leaf_spot",
+        "peak_month": 8,
+        "peak_risk": 19.84
+      },
+      {
+        "region": "Nashik",
+        "crop": "Tomato",
+        "disease": "Tomato_Target_Spot",
+        "peak_month": 7,
+        "peak_risk": 19.06
+      },
+      {
+        "region": "Nashik",
+        "crop": "Tomato",
+        "disease": "Tomato_Bacterial_spot",
+        "peak_month": 7,
+        "peak_risk": 17.96
+      },
+      {
+        "region": "Gainesville_FL",
+        "crop": "Tomato",
+        "disease": "Tomato_Bacterial_spot",
+        "peak_month": 9,
+        "peak_risk": 16.59
+      },
+      {
+        "region": "Gainesville_FL",
+        "crop": "Tomato",
+        "disease": "Tomato_Target_Spot",
+        "peak_month": 9,
+        "peak_risk": 16.0
+      },
+      {
+        "region": "Ludhiana",
+        "crop": "Maize",
+        "disease": "Maize_Cercospora_leaf_spot",
+        "peak_month": 8,
+        "peak_risk": 14.73
+      },
+      {
+        "region": "Hyderabad_IN",
+        "crop": "Tomato",
+        "disease": "Tomato_Bacterial_spot",
+        "peak_month": 9,
+        "peak_risk": 14.46
+      }
+    ]
+  },
+  "params": {
+    "archive_start": "2015-01-01",
+    "archive_end": "2025-12-31",
+    "forecast_horizon_days": 14,
+    "risk_threshold": 65.0,
+    "crop_climate_optima": {
+      "Maize": [
+        21.0,
+        32.0
+      ],
+      "Wheat": [
+        12.0,
+        24.0
+      ],
+      "Rice": [
+        24.0,
+        34.0
+      ],
+      "Cotton": [
+        21.0,
+        32.0
+      ],
+      "Sugarcane": [
+        24.0,
+        34.0
+      ],
+      "Tomato": [
+        18.0,
+        28.0
+      ],
+      "Potato": [
+        12.0,
+        22.0
+      ],
+      "Grape": [
+        15.0,
+        28.0
+      ],
+      "Apple": [
+        12.0,
+        24.0
+      ],
+      "Peach": [
+        16.0,
+        27.0
+      ],
+      "Soybean": [
+        20.0,
+        31.0
+      ],
+      "Onion": [
+        13.0,
+        25.0
+      ],
+      "Vegetables": [
+        15.0,
+        28.0
+      ],
+      "Strawberry": [
+        15.0,
+        25.0
+      ],
+      "Pepper": [
+        20.0,
+        30.0
+      ]
+    }
+  },
+  "feature_names": [],
+  "label_space": [],
+  "training_data": "Open-Meteo daily archive (ERA5 reanalysis) and 14-day forecast for 14 agro-regions in Pakistan, India and the United States; host susceptibility measured on the real PlantVillage label distribution.",
+  "intended_use": "Prioritise field scouting: rank regions where climatic conditions currently favour a disease for a crop that is in season. Pair with the vision module to confirm what is actually growing in the field.",
+  "limitations": [
+    "The index encodes agronomic priors (documented temperature, humidity and leaf-wetness response bands) and is NOT validated against observed outbreak incidence \u2014 no field-incidence dataset is available in this build.",
+    "It predicts climatic suitability for infection, not infection itself; a susceptible host and a pathogen must both be present.",
+    "Region-level weather stands in for sub-field microclimate; valley and canopy effects are not resolved.",
+    "Host susceptibility priors inherit PlantVillage sampling bias, which reflects an image dataset rather than field epidemiology."
+  ],
+  "ethical_considerations": [
+    "Alerts prioritise scarce extension-worker time and must not be used to infer farmer liability or to justify input-application decisions on their own.",
+    "Regions with sparse station coverage are penalised by data quality, not by disease pressure."
+  ]
+}

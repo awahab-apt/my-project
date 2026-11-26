@@ -1,0 +1,1 @@
+region,country,date,crop,disease,disease_label,host_susceptibility,season_factor,temp_fit,humidity_fit,wetness_fit,risk_raw,risk_score,alert_level

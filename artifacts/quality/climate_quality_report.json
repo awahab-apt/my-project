@@ -1,0 +1,28 @@
+{
+  "overall": "PASS",
+  "n_checks": 2,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "weather_completeness",
+      "status": "PASS",
+      "detail": "worst missing rate 0.00% across 5 required variables",
+      "value": {},
+      "threshold": {
+        "max_missing": 0.05
+      }
+    },
+    {
+      "name": "climate_coverage",
+      "status": "PASS",
+      "detail": "14/14 regions present, 2015-01-01 00:00:00 \u2192 2025-12-31 00:00:00",
+      "value": {
+        "n_regions": 14,
+        "start": "2015-01-01 00:00:00",
+        "end": "2025-12-31 00:00:00"
+      },
+      "threshold": null
+    }
+  ]
+}

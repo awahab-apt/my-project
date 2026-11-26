@@ -1,0 +1,9 @@
+{
+  "n_train": 43503,
+  "n_test": 10878,
+  "n_features": 334,
+  "n_classes": 38,
+  "leaked_test_rows": 1332,
+  "leak_rate": 0.12244897959183673,
+  "quality": "PASS"
+}

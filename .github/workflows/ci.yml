@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint (syntax gate)
+        run: python -m compileall -q src tests
+
+      - name: Unit tests
+        run: python -m pytest tests -q
+
+      - name: Smoke test the pipeline on a small slice
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m adr.train.extract_features --limit 400 --force
+          python -m adr.train.train_vision --limit 1500
+        continue-on-error: true
+
+      - name: Upload artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-artifacts
+          path: |
+            artifacts/
+            data/processed/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t agri-outbreak-radar .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name radar -p 8000:8000 agri-outbreak-radar
+          sleep 12
+          curl -fsS http://localhost:8000/health | head -c 400
+          docker rm -f radar

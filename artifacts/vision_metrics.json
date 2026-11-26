@@ -1,0 +1,554 @@
+{
+  "best_model": "lightgbm",
+  "leaderboard": [
+    {
+      "name": "lightgbm",
+      "family": "boosting",
+      "val_macro_f1": 0.9461560350860877,
+      "val_accuracy": 0.965828991725406,
+      "val_log_loss": 0.11558577541759392,
+      "val_ece": 0.009508231774913806,
+      "fit_seconds": 306.83,
+      "best_iteration": 250
+    },
+    {
+      "name": "logreg",
+      "family": "linear",
+      "val_macro_f1": 0.9124783968722486,
+      "val_accuracy": 0.9336500153233221,
+      "val_log_loss": 0.23246300688871424,
+      "val_ece": 0.022570911626748284,
+      "fit_seconds": 16.11,
+      "best_iteration": null
+    },
+    {
+      "name": "random_forest",
+      "family": "bagging",
+      "val_macro_f1": 0.9068862819856927,
+      "val_accuracy": 0.9304321176831137,
+      "val_log_loss": 0.613859105915405,
+      "val_ece": 0.3036091218266696,
+      "fit_seconds": 87.41,
+      "best_iteration": null
+    },
+    {
+      "name": "extra_trees",
+      "family": "bagging",
+      "val_macro_f1": 0.8896673675147506,
+      "val_accuracy": 0.9201654918786393,
+      "val_log_loss": 0.7560141194996425,
+      "val_ece": 0.36716357060710497,
+      "fit_seconds": 20.12,
+      "best_iteration": null
+    }
+  ],
+  "n_train": 43503,
+  "n_test": 10878,
+  "n_test_clean": 9546,
+  "n_test_dropped": 1332,
+  "test": {
+    "accuracy_38class": 0.9671814671814671,
+    "macro_f1_38class": 0.9539403884984184,
+    "weighted_f1_38class": 0.9670311128538283,
+    "balanced_accuracy_38class": 0.9499221792620827,
+    "top3_accuracy_38class": 0.9958632101489244,
+    "accuracy_14crop": 0.9812465526751241,
+    "macro_f1_14crop": 0.9760347175778232,
+    "accuracy_diseased_binary": 0.9947600661886377,
+    "f1_diseased_binary": 0.9963696579835679,
+    "auc_diseased_binary": 0.999695515650912,
+    "log_loss": 0.10395261329548636,
+    "expected_calibration_error": 0.005647647364373857,
+    "mean_confidence": 0.96891647878089
+  },
+  "leakage_audited": {
+    "accuracy_38class": 0.9645924994762204,
+    "macro_f1_38class": 0.9268599560063894,
+    "weighted_f1_38class": 0.9648481456808026,
+    "balanced_accuracy_38class": 0.9467057523416671,
+    "top3_accuracy_38class": 0.9952859836580766,
+    "accuracy_14crop": 0.9803058872826315,
+    "macro_f1_14crop": 0.973535345114707,
+    "accuracy_diseased_binary": 0.9945526922271108,
+    "f1_diseased_binary": 0.9964315124897063,
+    "auc_diseased_binary": 0.9996166640204589,
+    "log_loss": 0.11221925180120364,
+    "expected_calibration_error": 0.006201845502770044,
+    "mean_confidence": 0.9668768205554783
+  },
+  "baselines": {
+    "majority_class_baseline_accuracy": 0.1012134583563155,
+    "uniform_probability_macro_f1": 0.0006121063152156241,
+    "uniform_probability_accuracy": 0.011766868909726053,
+    "selected_model_accuracy": 0.9671814671814671,
+    "selected_model_macro_f1": 0.9539403884984184,
+    "accuracy_lift_over_majority": 0.8659680088251517,
+    "macro_f1_lift_over_uniform": 0.9533282821832029
+  },
+  "explanations": {
+    "permutation_importance_top": [
+      {
+        "feature": "hist_h_31",
+        "importance_mean": 0.03978613917477103,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "lbp_9",
+        "importance_mean": 0.01873190101526978,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_5",
+        "importance_mean": 0.012697413389934131,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_3",
+        "importance_mean": 0.012222431060906591,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "grid_12_std_b",
+        "importance_mean": 0.011493646396693369,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_s_3",
+        "importance_mean": 0.011406552358651734,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_v_2",
+        "importance_mean": 0.010818713450292394,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "grad_hist_0",
+        "importance_mean": 0.010818713450292394,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_s_1",
+        "importance_mean": 0.010712305085457063,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "grid_21_mean_g",
+        "importance_mean": 0.009618874773139718,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "grad_hist_7",
+        "importance_mean": 0.009618874773139718,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_1",
+        "importance_mean": 0.008212560386473444,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_v_0",
+        "importance_mean": 0.007456140350877161,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_8",
+        "importance_mean": 0.007135298008901558,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_28",
+        "importance_mean": 0.007135298008901558,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_4",
+        "importance_mean": 0.006623864966984416,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "grad_hist_11",
+        "importance_mean": 0.006269592476489061,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_r_25",
+        "importance_mean": 0.0053016436221641206,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_g_1",
+        "importance_mean": 0.00518600114521961,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "grad_hist_9",
+        "importance_mean": 0.005012531328320802,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_0",
+        "importance_mean": 0.004950608704031856,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "lbp_0",
+        "importance_mean": 0.003541940108666597,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "grid_03_std_b",
+        "importance_mean": 0.0034176349965823194,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "hist_h_21",
+        "importance_mean": 0.0033023735810113752,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "morph_hue_circular_resultant",
+        "importance_mean": 0.003285063710847247,
+        "importance_std": 0.0
+      }
+    ],
+    "shap": {
+      "available": true,
+      "explainer": "TreeExplainer",
+      "top_features": [
+        {
+          "feature": "hist_s_3",
+          "mean_abs_shap": 0.030436132825726287
+        },
+        {
+          "feature": "hist_h_16",
+          "mean_abs_shap": 0.027232438893541582
+        },
+        {
+          "feature": "hist_h_30",
+          "mean_abs_shap": 0.027123322506414867
+        },
+        {
+          "feature": "hist_h_19",
+          "mean_abs_shap": 0.025730938983282846
+        },
+        {
+          "feature": "hist_s_0",
+          "mean_abs_shap": 0.025105181650812734
+        },
+        {
+          "feature": "hist_h_28",
+          "mean_abs_shap": 0.024885085804357283
+        },
+        {
+          "feature": "hist_h_24",
+          "mean_abs_shap": 0.02459300803634074
+        },
+        {
+          "feature": "hist_h_15",
+          "mean_abs_shap": 0.02434198322535871
+        },
+        {
+          "feature": "hist_h_21",
+          "mean_abs_shap": 0.024336480136297956
+        },
+        {
+          "feature": "hist_h_11",
+          "mean_abs_shap": 0.02393729682402957
+        },
+        {
+          "feature": "hist_h_29",
+          "mean_abs_shap": 0.023616303209137254
+        },
+        {
+          "feature": "hist_h_3",
+          "mean_abs_shap": 0.0227196196223672
+        },
+        {
+          "feature": "hist_s_1",
+          "mean_abs_shap": 0.02252412586277449
+        },
+        {
+          "feature": "hist_h_5",
+          "mean_abs_shap": 0.02218279660513204
+        },
+        {
+          "feature": "hist_h_18",
+          "mean_abs_shap": 0.021424572746506956
+        },
+        {
+          "feature": "hist_s_2",
+          "mean_abs_shap": 0.021095293763777154
+        },
+        {
+          "feature": "hist_h_0",
+          "mean_abs_shap": 0.02097871928505782
+        },
+        {
+          "feature": "hist_h_12",
+          "mean_abs_shap": 0.020047989720594638
+        },
+        {
+          "feature": "hist_h_31",
+          "mean_abs_shap": 0.019036338295411206
+        },
+        {
+          "feature": "hist_h_25",
+          "mean_abs_shap": 0.01889803174245191
+        },
+        {
+          "feature": "hist_h_7",
+          "mean_abs_shap": 0.01771189298430614
+        },
+        {
+          "feature": "hist_h_9",
+          "mean_abs_shap": 0.01684535784529598
+        },
+        {
+          "feature": "hist_h_13",
+          "mean_abs_shap": 0.016161171258053036
+        },
+        {
+          "feature": "hist_h_26",
+          "mean_abs_shap": 0.015924038477946344
+        },
+        {
+          "feature": "hist_h_4",
+          "mean_abs_shap": 0.014458855017151922
+        }
+      ]
+    }
+  },
+  "temperature": 1.0639267656551314,
+  "per_class": {
+    "Apple___Apple_scab": {
+      "f1": 0.8844621513944223,
+      "support": 128,
+      "precision": 0.9024390243902439,
+      "recall": 0.8671875
+    },
+    "Apple___Black_rot": {
+      "f1": 0.968503937007874,
+      "support": 125,
+      "precision": 0.9534883720930233,
+      "recall": 0.984
+    },
+    "Apple___Cedar_apple_rust": {
+      "f1": 0.8349514563106796,
+      "support": 56,
+      "precision": 0.9148936170212766,
+      "recall": 0.7678571428571429
+    },
+    "Apple___healthy": {
+      "f1": 0.9653092006033183,
+      "support": 329,
+      "precision": 0.9580838323353293,
+      "recall": 0.9726443768996961
+    },
+    "Blueberry___healthy": {
+      "f1": 0.9869281045751634,
+      "support": 304,
+      "precision": 0.9805194805194806,
+      "recall": 0.993421052631579
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "f1": 0.9508196721311475,
+      "support": 210,
+      "precision": 0.9354838709677419,
+      "recall": 0.9666666666666667
+    },
+    "Cherry_(including_sour)___healthy": {
+      "f1": 0.9750692520775623,
+      "support": 180,
+      "precision": 0.9723756906077348,
+      "recall": 0.9777777777777777
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "f1": 0.8557213930348259,
+      "support": 103,
+      "precision": 0.8775510204081632,
+      "recall": 0.8349514563106796
+    },
+    "Corn_(maize)___Common_rust_": {
+      "f1": 1.0,
+      "support": 239,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "f1": 0.9316455696202531,
+      "support": 197,
+      "precision": 0.9292929292929293,
+      "recall": 0.934010152284264
+    },
+    "Corn_(maize)___healthy": {
+      "f1": 0.9978494623655914,
+      "support": 232,
+      "precision": 0.9957081545064378,
+      "recall": 1.0
+    },
+    "Grape___Black_rot": {
+      "f1": 0.9322033898305084,
+      "support": 236,
+      "precision": 0.9322033898305084,
+      "recall": 0.9322033898305084
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "f1": 0.9473684210526315,
+      "support": 277,
+      "precision": 0.9525547445255474,
+      "recall": 0.9422382671480144
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "f1": 0.9626168224299065,
+      "support": 215,
+      "precision": 0.9671361502347418,
+      "recall": 0.958139534883721
+    },
+    "Grape___healthy": {
+      "f1": 0.9454545454545454,
+      "support": 85,
+      "precision": 0.975,
+      "recall": 0.9176470588235294
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "f1": 0.9927536231884058,
+      "support": 1101,
+      "precision": 0.990063233965673,
+      "recall": 0.9954586739327884
+    },
+    "Peach___Bacterial_spot": {
+      "f1": 0.9747530186608123,
+      "support": 460,
+      "precision": 0.9844789356984479,
+      "recall": 0.9652173913043478
+    },
+    "Peach___healthy": {
+      "f1": 0.9583333333333334,
+      "support": 72,
+      "precision": 0.9583333333333334,
+      "recall": 0.9583333333333334
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "f1": 0.9672544080604534,
+      "support": 200,
+      "precision": 0.9746192893401016,
+      "recall": 0.96
+    },
+    "Pepper,_bell___healthy": {
+      "f1": 0.9644670050761421,
+      "support": 296,
+      "precision": 0.9661016949152542,
+      "recall": 0.9628378378378378
+    },
+    "Potato___Early_blight": {
+      "f1": 0.9751243781094527,
+      "support": 200,
+      "precision": 0.9702970297029703,
+      "recall": 0.98
+    },
+    "Potato___Late_blight": {
+      "f1": 0.9512195121951219,
+      "support": 200,
+      "precision": 0.9285714285714286,
+      "recall": 0.975
+    },
+    "Potato___healthy": {
+      "f1": 0.9090909090909091,
+      "support": 30,
+      "precision": 1.0,
+      "recall": 0.8333333333333334
+    },
+    "Raspberry___healthy": {
+      "f1": 0.9594594594594594,
+      "support": 74,
+      "precision": 0.9594594594594594,
+      "recall": 0.9594594594594594
+    },
+    "Soybean___healthy": {
+      "f1": 0.9862475442043221,
+      "support": 1018,
+      "precision": 0.9862475442043221,
+      "recall": 0.9862475442043221
+    },
+    "Squash___Powdery_mildew": {
+      "f1": 0.9823129251700681,
+      "support": 367,
+      "precision": 0.9809782608695652,
+      "recall": 0.9836512261580381
+    },
+    "Strawberry___Leaf_scorch": {
+      "f1": 0.9636363636363636,
+      "support": 222,
+      "precision": 0.9724770642201835,
+      "recall": 0.954954954954955
+    },
+    "Strawberry___healthy": {
+      "f1": 0.9565217391304348,
+      "support": 91,
+      "precision": 0.946236559139785,
+      "recall": 0.967032967032967
+    },
+    "Tomato___Bacterial_spot": {
+      "f1": 0.9673659673659674,
+      "support": 425,
+      "precision": 0.9584295612009238,
+      "recall": 0.9764705882352941
+    },
+    "Tomato___Early_blight": {
+      "f1": 0.9017632241813602,
+      "support": 200,
+      "precision": 0.9086294416243654,
+      "recall": 0.895
+    },
+    "Tomato___Late_blight": {
+      "f1": 0.9366754617414248,
+      "support": 382,
+      "precision": 0.9441489361702128,
+      "recall": 0.9293193717277487
+    },
+    "Tomato___Leaf_Mold": {
+      "f1": 0.979381443298969,
+      "support": 190,
+      "precision": 0.9595959595959596,
+      "recall": 1.0
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "f1": 0.9519774011299436,
+      "support": 354,
+      "precision": 0.9519774011299436,
+      "recall": 0.9519774011299436
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "f1": 0.9583333333333334,
+      "support": 335,
+      "precision": 0.9554896142433235,
+      "recall": 0.9611940298507463
+    },
+    "Tomato___Target_Spot": {
+      "f1": 0.9441441441441442,
+      "support": 281,
+      "precision": 0.9562043795620438,
+      "recall": 0.9323843416370107
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "f1": 0.9799906933457422,
+      "support": 1071,
+      "precision": 0.9768089053803339,
+      "recall": 0.9831932773109243
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "f1": 0.9594594594594594,
+      "support": 75,
+      "precision": 0.9726027397260274,
+      "recall": 0.9466666666666667
+    },
+    "Tomato___healthy": {
+      "f1": 0.9905660377358491,
+      "support": 318,
+      "precision": 0.9905660377358491,
+      "recall": 0.9905660377358491
+    }
+  }
+}

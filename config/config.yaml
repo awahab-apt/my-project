@@ -1,0 +1,48 @@
+# Agri Outbreak Radar — configuration
+# Every value that affects a reported number lives here or in src/adr/config.py.
+
+project_name: Agri Outbreak Radar
+version: 1.0.0
+
+vision:
+  image_size: 128
+  seed: 20260219
+
+  # Feature extraction
+  h_bins: 32
+  s_bins: 16
+  v_bins: 32
+  rgb_bins: 32
+  spatial_grid: 4
+  texture_bins: 32
+  lbp_bins: 10
+
+  # Leakage audit: perceptual-hash Hamming radius
+  phash_duplicate_threshold: 6
+
+  # Validation
+  val_fraction: 0.15
+
+  # LightGBM
+  lgbm_estimators: 250
+  lgbm_learning_rate: 0.12
+  lgbm_num_leaves: 31
+  lgbm_min_child_samples: 30
+  subsample: 0.9
+  subsample_freq: 1
+  colsample_bytree: 0.7
+  reg_lambda: 1.0
+  max_bin: 127
+
+  # Calibration and explanation
+  calibration_method: temperature
+  shap_background: 256
+  shap_explain_samples: 40
+
+risk:
+  seed: 20260219
+  archive_start: "2015-01-01"
+  archive_end: "2025-12-31"
+  risk_threshold: 65.0
+  forecast_horizon_days: 14
+  min_host_susceptibility: 0.05

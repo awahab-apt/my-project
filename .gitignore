@@ -1,0 +1,32 @@
+# Raw and processed data are fetched by the pipeline, not committed.
+data/raw/
+data/interim/
+data/processed/
+
+# Generated artefacts (metrics, figures and the PDF are small and are kept).
+artifacts/models/*.joblib
+artifacts/plotdata/
+artifacts/logs/*.log
+artifacts/run_log.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Large data & runtime caches
+data/raw/
+data/interim/
+data/processed/*.npz
+data/processed/*.parquet
+data/processed/*.sqlite
